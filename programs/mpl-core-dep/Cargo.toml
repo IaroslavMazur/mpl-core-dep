@@ -1,0 +1,26 @@
+[package]
+name = "mpl-core-dep"
+version = "0.1.0"
+description = "Created with Anchor"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "mpl_core_dep"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+
+
+[dependencies]
+anchor-lang = { version = "0.31.1", features = ["init-if-needed"] }
+mpl-core = { version = "=0.11.1-beta.1", features = ["anchor"] }
+
+# mpl-core = { git = "https://github.com/metaplex-foundation/mpl-core", features = [
+#     "anchor",
+# ] }
